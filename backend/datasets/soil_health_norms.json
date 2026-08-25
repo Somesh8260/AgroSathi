@@ -1,0 +1,142 @@
+{
+  "reference": "ICAR - Indian Institute of Soil Science & National Soil Health Card Scheme",
+  "parameters": {
+    "nitrogen_kg_per_ha": {
+      "unit": "kg/ha",
+      "low": {
+        "max": 280,
+        "rating": "Low",
+        "adjustment_factor": 1.25,
+        "advice": "Apply 25% extra Nitrogen via FYM / split Urea"
+      },
+      "medium": {
+        "min": 280,
+        "max": 560,
+        "rating": "Medium",
+        "adjustment_factor": 1.0,
+        "advice": "Apply standard recommended dose of Nitrogen"
+      },
+      "high": {
+        "min": 560,
+        "rating": "High",
+        "adjustment_factor": 0.75,
+        "advice": "Reduce chemical Nitrogen by 25% to prevent lodging & pest surge"
+      }
+    },
+    "phosphorus_kg_per_ha": {
+      "unit": "kg/ha (P2O5)",
+      "low": {
+        "max": 23,
+        "rating": "Low",
+        "adjustment_factor": 1.25,
+        "advice": "Incorporate Single Super Phosphate (SSP) or Rock Phosphate with PSB"
+      },
+      "medium": {
+        "min": 23,
+        "max": 56,
+        "rating": "Medium",
+        "adjustment_factor": 1.0,
+        "advice": "Maintain standard basal Phosphorus"
+      },
+      "high": {
+        "min": 56,
+        "rating": "High",
+        "adjustment_factor": 0.75,
+        "advice": "Reduce Phosphorus application to avoid zinc-phosphorus lock"
+      }
+    },
+    "potassium_kg_per_ha": {
+      "unit": "kg/ha (K2O)",
+      "low": {
+        "max": 140,
+        "rating": "Low",
+        "adjustment_factor": 1.25,
+        "advice": "Apply Muriate of Potash (MOP) or bio-potash / wood ash"
+      },
+      "medium": {
+        "min": 140,
+        "max": 280,
+        "rating": "Medium",
+        "adjustment_factor": 1.0,
+        "advice": "Optimal Potassium reserve"
+      },
+      "high": {
+        "min": 280,
+        "rating": "High",
+        "adjustment_factor": 0.75,
+        "advice": "Adequate Potassium present"
+      }
+    },
+    "organic_carbon_percent": {
+      "unit": "%",
+      "very_low": {
+        "max": 0.4,
+        "rating": "Very Low",
+        "advice": "Apply 10 tons/ha FYM or incorporate Dhaincha (Sesbania) green manure"
+      },
+      "low": {
+        "min": 0.4,
+        "max": 0.5,
+        "rating": "Low",
+        "advice": "Apply Vermicompost @ 2.5 t/ha and practice crop residue mulching"
+      },
+      "medium": {
+        "min": 0.5,
+        "max": 0.75,
+        "rating": "Medium",
+        "advice": "Moderate organic matter; maintain regular compost additions"
+      },
+      "high": {
+        "min": 0.75,
+        "rating": "High / Fertile",
+        "advice": "Excellent soil biological active carbon pool"
+      }
+    },
+    "ph": {
+      "strongly_acidic": {
+        "max": 5.5,
+        "rating": "Strongly Acidic",
+        "remedy": "Apply Agricultural Lime (CaCO3) @ 2.0 - 3.5 t/ha depending on texture"
+      },
+      "moderately_acidic": {
+        "min": 5.5,
+        "max": 6.5,
+        "rating": "Slightly/Moderately Acidic",
+        "remedy": "Apply basic slag or paper mill sludge @ 1.0 t/ha"
+      },
+      "neutral": {
+        "min": 6.5,
+        "max": 7.5,
+        "rating": "Neutral (Optimal)",
+        "remedy": "Ideal nutrient availability zone"
+      },
+      "alkaline": {
+        "min": 7.5,
+        "max": 8.5,
+        "rating": "Moderately Alkaline",
+        "remedy": "Apply Gypsum (CaSO4) @ 2 t/ha and sulfur-containing fertilizers"
+      },
+      "strongly_alkaline": {
+        "min": 8.5,
+        "rating": "Strongly Alkaline / Sodic",
+        "remedy": "Reclaim with Gypsum + deep drainage + green manuring (Dhaincha)"
+      }
+    },
+    "electrical_conductivity_ds_m": {
+      "unit": "dS/m",
+      "normal": {
+        "max": 1.0,
+        "status": "Non-saline (Optimal)"
+      },
+      "critical": {
+        "min": 1.0,
+        "max": 2.0,
+        "status": "Critical for sensitive crops"
+      },
+      "saline": {
+        "min": 2.0,
+        "status": "Saline Soil (Requires leaching & salt-tolerant varieties)"
+      }
+    }
+  }
+}

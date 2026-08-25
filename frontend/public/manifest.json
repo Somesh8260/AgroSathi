@@ -1,0 +1,16 @@
+{
+  "name": "AgroSathi AI - Digital Agriculture Network",
+  "short_name": "AgroSathi",
+  "description": "Offline-First Interoperable AI Precision Agriculture and Advisory Network for Smallholder Farmers",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#064e3b",
+  "theme_color": "#064e3b",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}

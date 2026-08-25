@@ -1,0 +1,54 @@
+{
+  "model_name": "AgroSathi Crop Suitability Classifier",
+  "algorithm": "RandomForestClassifier(n_estimators=120)",
+  "features": [
+    "N",
+    "P",
+    "K",
+    "temperature",
+    "humidity",
+    "ph",
+    "rainfall"
+  ],
+  "classes": [
+    "apple",
+    "banana",
+    "blackgram",
+    "chickpea",
+    "coconut",
+    "coffee",
+    "cotton",
+    "grapes",
+    "jute",
+    "kidneybeans",
+    "lentil",
+    "maize",
+    "mango",
+    "mothbeans",
+    "mungbean",
+    "muskmelon",
+    "orange",
+    "papaya",
+    "pigeonpeas",
+    "pomegranate",
+    "rice",
+    "watermelon"
+  ],
+  "metrics": {
+    "accuracy": 0.9591,
+    "f1_weighted": 0.9587,
+    "test_samples": 440,
+    "train_samples": 1760
+  },
+  "feature_importances": {
+    "N": 0.146,
+    "P": 0.174,
+    "K": 0.1494,
+    "temperature": 0.0622,
+    "humidity": 0.1997,
+    "ph": 0.0422,
+    "rainfall": 0.2265
+  },
+  "version": "1.0.0",
+  "reference_standard": "ICAR Agro-ecological Zones Matrix"
+}

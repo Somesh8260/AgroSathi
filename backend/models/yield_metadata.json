@@ -1,0 +1,52 @@
+{
+  "model_name": "AgroSathi Indian Crop Yield Estimator",
+  "algorithm": "RandomForestRegressor(n_estimators=100) with OneHot Pipeline",
+  "categorical_features": [
+    "crop",
+    "state",
+    "season",
+    "soil_type"
+  ],
+  "numerical_features": [
+    "area_ha",
+    "annual_rainfall_mm",
+    "mean_temperature_c",
+    "fertilizer_n_kg_ha",
+    "fertilizer_p_kg_ha",
+    "fertilizer_k_kg_ha",
+    "irrigation_percent"
+  ],
+  "metrics": {
+    "r2_score": 0.9912,
+    "rmse_tons_per_ha": 1.8815,
+    "mae_tons_per_ha": 0.7859,
+    "test_records": 700,
+    "train_records": 2800
+  },
+  "crops_covered": [
+    "Black Gram",
+    "Chickpea",
+    "Cotton",
+    "Groundnut",
+    "Maize",
+    "Mustard",
+    "Potato",
+    "Rice",
+    "Sugarcane",
+    "Tomato",
+    "Wheat"
+  ],
+  "states_covered": [
+    "Andhra Pradesh",
+    "Gujarat",
+    "Karnataka",
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Odisha",
+    "Punjab",
+    "Tamil Nadu",
+    "Uttar Pradesh",
+    "West Bengal"
+  ],
+  "version": "1.0.0"
+}

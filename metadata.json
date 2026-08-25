@@ -1,0 +1,11 @@
+{
+  "name": "Remix AgroSathi AI — Digital Agriculture Network",
+  "description": "Interoperable Digital Agriculture Public Infrastructure providing real-time satellite monitoring, AI crop disease diagnostics, soil nutrient intelligence, hyper-local weather advisory, regenerative farming recommendations, and cross-state data and AI model exchange.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
