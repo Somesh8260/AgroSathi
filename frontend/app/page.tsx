@@ -17,13 +17,18 @@ import {
   ShieldCheck,
   Sparkles,
   Menu,
-  X
+  X,
+  LogIn,
+  UserPlus
 } from 'lucide-react';
 import { LanguageCode, UserRole, AgroAdvisoryItem } from '@/lib/types/agriculture';
 import { REGIONAL_PRESETS, RegionalPreset } from '@/lib/data/mockAgriData';
 import { translations } from '@/lib/translations/agriTranslations';
 import { useNetworkStatus } from '@/hooks/useNetworkStatus';
 import { saveAdvisoryToCache, getAdvisoryFromCache } from '@/lib/offlineCache';
+import { FarmerAuthProvider, useFarmerAuth } from '@/hooks/useFarmerAuth';
+import { FarmerAuthModal } from '@/components/auth/FarmerAuthModal';
+import { PredictionHistoryModal } from '@/components/dashboard/PredictionHistoryModal';
 
 import { Sidebar, DashboardTab } from '@/components/dashboard/Sidebar';
 import { TopNavbar } from '@/components/dashboard/TopNavbar';
@@ -38,7 +43,8 @@ import { VoiceAssistantView } from '@/components/tabs/VoiceAssistantView';
 import { InteroperabilityPortalView } from '@/components/tabs/InteroperabilityPortalView';
 import { OfficerDashboardView } from '@/components/tabs/OfficerDashboardView';
 
-export default function Home() {
+function AgroSathiDashboard() {
+  const { farmer, isAuthenticated, openAuthModal } = useFarmerAuth();
   const [currentLanguage, setCurrentLanguage] = useState<LanguageCode>('en');
   const [currentRole, setCurrentRole] = useState<UserRole>('farmer');
   const [activeTab, setActiveTab] = useState<DashboardTab>('dashboard');
@@ -308,6 +314,39 @@ export default function Home() {
           isLoadingAI={isLoadingAI}
         />
 
+        {/* Personalized Farmer Welcome & Registration Reminder Banner */}
+        {!isAuthenticated && (
+          <div className="mx-4 sm:mx-6 mb-3 p-3 rounded-2xl bg-gradient-to-r from-emerald-900/90 via-slate-900 to-emerald-950 border border-emerald-500/30 text-white shadow-md flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                <Sprout className="w-4 h-4" />
+              </div>
+              <div className="text-xs">
+                <span className="font-bold text-emerald-300">Welcome to AgroSathi Kisan Portal! </span>
+                <span className="text-slate-300">
+                  Create your farmer profile to get customized soil card insights, AI disease vision &amp; localized weather telemetry.
+                </span>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                onClick={() => openAuthModal('register')}
+                className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 text-slate-950 text-xs font-bold shadow hover:opacity-95 transition-opacity flex items-center gap-1"
+              >
+                <UserPlus className="w-3.5 h-3.5" />
+                <span>Create Profile</span>
+              </button>
+              <button
+                onClick={() => openAuthModal('login')}
+                className="px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition-colors flex items-center gap-1"
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                <span>Sign In</span>
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Tab Content Canvas */}
         <main className="flex-1 px-4 sm:px-6 pb-20 sm:pb-8 max-w-[1600px] w-full mx-auto">
           {activeTab === 'dashboard' && (
@@ -363,7 +402,9 @@ export default function Home() {
             />
           )}
 
-          {activeTab === 'interoperability' && <InteroperabilityPortalView />}
+          {activeTab === 'interoperability' && (
+            <InteroperabilityPortalView />
+          )}
 
           {activeTab === 'officer' && (
             <OfficerDashboardView
@@ -374,8 +415,14 @@ export default function Home() {
         </main>
       </div>
 
-      {/* Mobile Bottom Quick-Action Bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-2xl px-2 py-1 flex items-center justify-around">
+      {/* Farmer Authentication & Profile Creation Modal */}
+      <FarmerAuthModal />
+
+      {/* AI Prediction & Diagnostic History Modal (MongoDB Logs) */}
+      <PredictionHistoryModal />
+
+      {/* Mobile Floating Bottom Bar */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2 flex items-center justify-around z-40 shadow-lg">
         <button
           onClick={() => setActiveTab('dashboard')}
           className={`flex flex-col items-center justify-center p-1.5 rounded-xl transition-all ${
@@ -437,5 +484,13 @@ export default function Home() {
         </button>
       </div>
     </div>
+  );
+}
+
+export default function Home() {
+  return (
+    <FarmerAuthProvider>
+      <AgroSathiDashboard />
+    </FarmerAuthProvider>
   );
 }

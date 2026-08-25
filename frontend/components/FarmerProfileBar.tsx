@@ -15,6 +15,7 @@ import {
 import { REGIONAL_PRESETS, RegionalPreset } from '@/lib/data/mockAgriData';
 import { LanguageCode } from '@/lib/types/agriculture';
 import { translations } from '@/lib/translations/agriTranslations';
+import { useFarmerAuth } from '@/hooks/useFarmerAuth';
 
 interface FarmerProfileBarProps {
   selectedPreset: RegionalPreset;
@@ -36,6 +37,7 @@ export const FarmerProfileBar: React.FC<FarmerProfileBarProps> = ({
   cachedTime,
 }) => {
   const t = translations[currentLanguage] || translations.en;
+  const { farmer, openAuthModal } = useFarmerAuth();
 
   return (
     <div id="farmer-profile-bar" className="bg-white border-b border-emerald-100 shadow-sm">
@@ -67,15 +69,25 @@ export const FarmerProfileBar: React.FC<FarmerProfileBarProps> = ({
 
             {/* Quick Metrics Badges */}
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs">
-              <div className="bg-stone-50 border border-stone-200 text-stone-700 px-2.5 py-1 rounded-lg flex items-center gap-1">
-                <span className="text-stone-400 font-medium">Farmer:</span>
-                <span className="font-semibold text-stone-900">{selectedPreset.farmerName}</span>
-              </div>
+              {farmer ? (
+                <div className="bg-emerald-50 border border-emerald-300 text-emerald-950 px-2.5 py-1 rounded-lg flex items-center gap-1.5 font-bold shadow-xs">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>Kisan Profile:</span>
+                  <span className="text-emerald-800">{farmer.full_name} ({farmer.farm_size_acres} Acres, {farmer.primary_crop})</span>
+                </div>
+              ) : (
+                <button
+                  onClick={() => openAuthModal('login')}
+                  className="bg-amber-50 hover:bg-amber-100 border border-amber-300/80 text-amber-900 px-2.5 py-1 rounded-lg flex items-center gap-1 font-semibold transition-colors"
+                >
+                  <span className="text-amber-600 font-bold">👤 Sign In to Sync Farm</span>
+                </button>
+              )}
 
               <div className="bg-stone-50 border border-stone-200 text-stone-700 px-2.5 py-1 rounded-lg flex items-center gap-1">
                 <Layers className="w-3.5 h-3.5 text-emerald-600" />
                 <span className="text-stone-400 font-medium">Crop:</span>
-                <span className="font-semibold text-stone-900">{selectedPreset.primaryCrop}</span>
+                <span className="font-semibold text-stone-900">{farmer?.primary_crop || selectedPreset.primaryCrop}</span>
               </div>
 
               <div className="bg-stone-50 border border-stone-200 text-stone-700 px-2.5 py-1 rounded-lg flex items-center gap-1">

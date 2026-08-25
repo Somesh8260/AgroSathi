@@ -17,6 +17,7 @@ from app.api.soil import router as soil_router
 from app.api.irrigation import router as irrigation_router
 from app.api.stress import router as stress_router
 from app.api.advisory import router as advisory_router
+from app.api.auth import router as auth_router
 
 app = FastAPI(
     title="AgroSathi AI Microservice",
@@ -34,6 +35,7 @@ app.add_middleware(
 )
 
 # Register routes
+app.include_router(auth_router)
 app.include_router(crop_router)
 app.include_router(yield_router)
 app.include_router(disease_router)

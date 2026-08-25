@@ -7,6 +7,8 @@ import {
   Sun,
   Bell,
   LogOut,
+  LogIn,
+  History,
   Volume2,
   VolumeX,
   Globe,
@@ -17,6 +19,7 @@ import {
 } from 'lucide-react';
 import { LanguageCode, UserRole } from '@/lib/types/agriculture';
 import { REGIONAL_PRESETS, RegionalPreset } from '@/lib/data/mockAgriData';
+import { useFarmerAuth } from '@/hooks/useFarmerAuth';
 
 interface TopNavbarProps {
   currentLanguage: LanguageCode;
@@ -54,6 +57,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
   onRunDiagnostics,
   isLoadingAI = false,
 }) => {
+  const { farmer, openAuthModal, logout, openHistoryModal, predictionHistory } = useFarmerAuth();
   const [showNotifications, setShowNotifications] = useState(false);
   const [showLangMenu, setShowLangMenu] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -172,13 +176,62 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           )}
         </div>
 
-        {/* Role Toggle / Quick Action Button (Matching Productly Log Out Pill style) */}
+        {/* Prediction History Button (MongoDB Logs) */}
+        {farmer && (
+          <button
+            onClick={openHistoryModal}
+            className="hidden md:flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-700 text-emerald-300 hover:text-white border border-emerald-500/30 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm transition-all"
+            title="View AI Prediction & Diagnostic History (MongoDB)"
+          >
+            <History className="w-3.5 h-3.5 text-emerald-400" />
+            <span>AI Logs</span>
+            {predictionHistory && predictionHistory.length > 0 && (
+              <span className="px-1.5 py-0.2 rounded-full bg-emerald-500 text-slate-950 font-bold text-[10px]">
+                {predictionHistory.length}
+              </span>
+            )}
+          </button>
+        )}
+
+        {/* Farmer Profile / Auth Button */}
+        {farmer ? (
+          <div className="flex items-center gap-2 bg-emerald-950/60 border border-emerald-500/30 rounded-full pl-2.5 pr-1.5 py-1 shadow-sm">
+            <div className="w-6 h-6 rounded-full bg-gradient-to-br from-emerald-400 to-green-600 flex items-center justify-center text-slate-950 font-black text-[11px]">
+              {farmer.full_name.charAt(0).toUpperCase()}
+            </div>
+            <div className="hidden lg:flex flex-col text-left pr-1">
+              <span className="text-[11px] font-bold text-white leading-tight max-w-[120px] truncate">
+                {farmer.full_name}
+              </span>
+              <span className="text-[9px] text-emerald-300/80 leading-none">
+                {farmer.district}, {farmer.primary_crop}
+              </span>
+            </div>
+            <button
+              onClick={logout}
+              className="p-1 rounded-full text-slate-400 hover:text-red-400 hover:bg-red-950/40 transition-colors"
+              title="Sign Out"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        ) : (
+          <button
+            onClick={() => openAuthModal('login')}
+            className="bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-slate-950 rounded-full px-4 py-2 text-xs font-bold shadow-md shadow-emerald-500/20 flex items-center gap-1.5 transition-all"
+          >
+            <LogIn className="w-3.5 h-3.5" />
+            <span>Farmer Sign In</span>
+          </button>
+        )}
+
+        {/* Role Toggle / Quick Action Button */}
         <button
           onClick={() => onRoleChange(currentRole === 'farmer' ? 'officer' : 'farmer')}
-          className="bg-white hover:bg-slate-50 text-slate-700 hover:text-[#FF6B4A] border border-slate-200/80 rounded-full px-4 py-2 text-xs font-bold shadow-sm flex items-center gap-1.5 transition-all"
+          className="bg-white hover:bg-slate-50 text-slate-700 hover:text-emerald-700 border border-slate-200/80 rounded-full px-3.5 py-2 text-xs font-bold shadow-sm flex items-center gap-1.5 transition-all"
         >
-          <Sparkles className="w-3.5 h-3.5 text-[#FF6B4A]" />
-          <span>Role: {currentRole === 'farmer' ? 'Farmer' : 'Officer'}</span>
+          <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+          <span className="hidden sm:inline">Role:</span> {currentRole === 'farmer' ? 'Farmer' : 'Officer'}
         </button>
       </div>
     </header>

@@ -24,6 +24,7 @@ import { SAMPLE_DISEASE_CASES } from '@/lib/data/mockAgriData';
 import { LanguageCode } from '@/lib/types/agriculture';
 import { translations } from '@/lib/translations/agriTranslations';
 import { fetchDiseaseDiagnostic } from '@/lib/api/aiService';
+import { useFarmerAuth } from '@/hooks/useFarmerAuth';
 
 interface DiseaseDiagnosticViewProps {
   currentLanguage: LanguageCode;
@@ -35,6 +36,7 @@ export const DiseaseDiagnosticView: React.FC<DiseaseDiagnosticViewProps> = ({
   onSpeak,
 }) => {
   const t = translations[currentLanguage] || translations.en;
+  const { logPrediction } = useFarmerAuth();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [selectedCase, setSelectedCase] = useState<any>(SAMPLE_DISEASE_CASES[0]);
@@ -74,6 +76,16 @@ export const DiseaseDiagnosticView: React.FC<DiseaseDiagnosticViewProps> = ({
 
       if (res.success && res.data) {
         setAnalysisResult(res.data);
+
+        // Save to MongoDB Prediction History
+        logPrediction({
+          predictionType: 'disease_detection',
+          title: `Leaf Disease Diagnosis: ${res.data.crop_name} - ${res.data.disease_name}`,
+          summary: `Detected ${res.data.disease_name} (${res.data.severity} severity, ${res.data.confidence_score}% confidence). Organic control: ${res.data.biological_organic_control?.[0] || 'Apply Neem Extract'}.`,
+          inputParameters: { cropHint: hint, hasImage: !!customImageBase64 },
+          resultData: res.data,
+          confidenceScore: res.data.confidence_score,
+        });
       } else {
         throw new Error(res.error || 'Diagnostic server error');
       }

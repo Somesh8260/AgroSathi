@@ -24,6 +24,7 @@ import { REGENERATIVE_CROP_CATALOGUE, RegionalPreset } from '@/lib/data/mockAgri
 import { CropRecommendation, LanguageCode } from '@/lib/types/agriculture';
 import { translations } from '@/lib/translations/agriTranslations';
 import { fetchCropPrediction, fetchYieldPrediction } from '@/lib/api/aiService';
+import { useFarmerAuth } from '@/hooks/useFarmerAuth';
 
 interface CropSuitabilityViewProps {
   preset: RegionalPreset;
@@ -37,15 +38,16 @@ export const CropSuitabilityView: React.FC<CropSuitabilityViewProps> = ({
   onSpeak,
 }) => {
   const t = translations[currentLanguage] || translations.en;
+  const { logPrediction } = useFarmerAuth();
 
   // ML Simulation Inputs initialized from regional preset
   const [nitrogen, setNitrogen] = useState<number>(preset.soilData?.nitrogenKgPerHa || 90);
   const [phosphorus, setPhosphorus] = useState<number>(preset.soilData?.phosphorusKgPerHa || 42);
   const [potassium, setPotassium] = useState<number>(preset.soilData?.potassiumKgPerHa || 43);
   const [ph, setPh] = useState<number>(preset.soilData?.ph || 6.5);
-  const [temperature, setTemperature] = useState<number>(preset.weatherData?.current?.tempC || 26.5);
+  const [rainfall, setRainfall] = useState<number>(preset.weatherData?.forecast?.[0]?.rainfallMm ? preset.weatherData.forecast[0].rainfallMm * 20 : 202);
+  const [temperature, setTemperature] = useState<number>(preset.weatherData?.current?.tempC || 27.5);
   const [humidity, setHumidity] = useState<number>(preset.weatherData?.current?.humidityPercent || 80);
-  const [rainfall, setRainfall] = useState<number>(preset.weatherData?.current?.rainfallPast24hMm || 210);
 
   // Predictions State
   const [isPredicting, setIsPredicting] = useState<boolean>(false);
@@ -76,6 +78,16 @@ export const CropSuitabilityView: React.FC<CropSuitabilityViewProps> = ({
 
       if (res.success && res.data) {
         setMlResult(res.data);
+
+        // Save to MongoDB Prediction History
+        logPrediction({
+          predictionType: 'crop_recommendation',
+          title: `Crop Suitability Recommendation: ${res.data.recommended_crop}`,
+          summary: `AI recommended ${res.data.recommended_crop} with ${res.data.confidence}% confidence for ${preset.district}, ${preset.state}. Top alternatives: ${res.data.top_alternatives?.map((a: any) => a.crop).join(', ')}.`,
+          inputParameters: { N: nitrogen, P: phosphorus, K: potassium, pH: ph, rainfall, temperature, humidity },
+          resultData: res.data,
+          confidenceScore: res.data.confidence,
+        });
 
         // Also trigger yield estimate for the top crop
         const topCrop = res.data.recommended_crop || 'Rice';
