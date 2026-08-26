@@ -1,3 +1,4 @@
+# pyrefly: ignore [missing-import]
 from fastapi import APIRouter, HTTPException
 from app.schemas.advisory import AdvisoryRequest, AdvisoryResponse
 from app.services.advisory_service import advisory_service
